@@ -108,6 +108,9 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .melist { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .melist .r { display: grid; grid-template-columns: 52px minmax(0,1fr) auto 30px; gap: 8px; align-items: center; padding: 8px 12px; border-top: 1px solid var(--line); }
 .melist .r:first-child { border-top: 0; }
+.advtag { margin: 2px 2px 6px; font: 700 12.5px/1.2 var(--font-display); letter-spacing: .05em; text-transform: uppercase; color: var(--ink2); }
+.advtag.adv { color: var(--accent, #c2410c); }
+.advtag + .melist { margin-bottom: 12px; }
 .melist .j { font: 700 16.5px/1.05 var(--font-display); color: var(--ink2); }
 .melist .j small { display: block; font-size: 11px; letter-spacing: .06em; }
 .melist .op { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17.5px; }
@@ -845,7 +848,7 @@ ol.normas { gap: 6px; } ol.normas li { padding: 7px 10px; }
   <main id="view" class="view"></main>
 </div>
 
-<script>window.MONDO_BUILD = "1796205910";</script>
+<script>window.MONDO_BUILD = "1796235696";</script>
 <script>
 const DATA = {};
 /* última actualización por competición (Ricardo 21/10): fecha de la última modificación de sus Excel */
@@ -1534,6 +1537,8 @@ function cronicaView() {
 /* SOLO RICARDO (Ricardo 04/11/2026): "Próximos partidos" = sus siguientes partidos sin jugar en las 4 competiciones (Liga Regular y Champions), se actualiza solo con cada jornada. Nadie más lo ve */
 const IS_RIC = () => !!(DATA.premier && COMPS.premier && canon(COMPS.premier.mi) === "RICHARD CITY");
 /* Próximos partidos y Trayectoria también para Ivaneta (Ricardo 02/12/2026); las alarmas siguen siendo SOLO de Ricardo */
+/* Jornadas adelantadas que se están jugando ahora, por competición (Ricardo 02/12/2026): Liga Española juega ya la J23 */
+const ADELANTADA = {"le": 23};
 const IS_IVA = () => !!(DATA.le && COMPS.le && canon(COMPS.le.mi) === "IVANETA FC");
 const XTRA = () => IS_RIC() || IS_IVA();
 function proximosView() {
@@ -1545,11 +1550,18 @@ function proximosView() {
     const lnext = ln.filter(x => x.j === (ln[0] || {}).j);
     lnext.forEach(x => x.nav = `liga|c=${k}|t.liga=res|s.liga${k}=${x.j}|${HL}`);
     let rows = lnext.map(x => meRow(x, "Liga"));
+    /* JORNADA ADELANTADA (Ricardo 02/12/2026): si Futmondo está jugando ahora una jornada adelantada, se anuncia como tal y la jornada normal del fin de semana queda debajo. Se quita sola en cuanto la jornada adelantada tiene resultados */
+    const advN = ADELANTADA[k], advRows = [];
+    if (advN) { const am = teamMatches(liga.jornadas, T, j => j.sets, restOf).filter(x => x.j === advN && !x.played);
+      am.forEach(x => { x.nav = `liga|c=${k}|t.liga=res|s.liga${k}=${x.j}|${HL}`; advRows.push(meRow(x, "En juego")); }); }
     const g = champ ? ["A", "B"].find(q => champ[q].clas.some(t => canon(t.eq) === T)) : null;
     if (g) { const cn = teamMatches(champ[g].jornadas, T, j => [j.m], j => j.rest ? { name: j.rest, val: null, played: j.m.some(m => m[2] !== null) } : null).filter(x => !x.played)[0];
       if (cn) { cn.nav = `champions|c=${k}|t.champ=${g}|s.champ${k}${g}=${cn.j}|${HL}`; rows.push(meRow(cn, "Champions")); } }
-    h += `<div class="nhead phead" data-comp="${k}"><img src="${C.ball === "bk" ? MINI_BK : MINI_FB}" alt="">${C.name} · ${esc(nm(MI_EQUIPO))}</div><div class="melist">` +
-      (rows.length ? rows.join("").replace(/ data-tm="[^"]*"/g, "") : `<div class="r"><span></span><span class="op">Sin partidos pendientes</span></div>`) + `</div>`;
+    const noTm = a => a.join("").replace(/ data-tm="[^"]*"/g, "");
+    h += `<div class="nhead phead" data-comp="${k}"><img src="${C.ball === "bk" ? MINI_BK : MINI_FB}" alt="">${C.name} · ${esc(nm(MI_EQUIPO))}</div>`;
+    if (advRows.length) h += `<div class="advtag adv">Jornada adelantada · J${advN} · se está jugando ahora</div><div class="melist">${noTm(advRows)}</div>` +
+      (rows.length ? `<div class="advtag">Siguiente jornada · J${lnext[0] ? lnext[0].j : ""}</div>` : "");
+    h += `<div class="melist">` + (rows.length ? noTm(rows) : `<div class="r"><span></span><span class="op">Sin partidos pendientes</span></div>`) + `</div>`;
   });
   useComp(prev);
   return h + `</div>`;
