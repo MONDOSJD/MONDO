@@ -848,7 +848,7 @@ ol.normas { gap: 6px; } ol.normas li { padding: 7px 10px; }
   <main id="view" class="view"></main>
 </div>
 
-<script>window.MONDO_BUILD = "1796239400";</script>
+<script>window.MONDO_BUILD = "1796242000";</script>
 <script>
 const DATA = {};
 /* última actualización por competición (Ricardo 21/10): fecha de la última modificación de sus Excel */
@@ -1296,7 +1296,7 @@ function miEquipoView(team) {
       `<span>${C.marks.length > 1 ? "Mejores marcas" : "Mejor marca"} (si acabara hoy)</span><span>${eur2(marks)}</span></span>` +
       `<span class="totrow">${C.cuota ? `<span class="cuota">Cuota ${eur2(C.cuota)} (a restar)</span><span class="tot ${total >= C.cuota ? "over" : "under"}">${eur2(total)}</span>` : `<span></span><span class="tot">${eur2(total)}</span>`}</span></div></div>`;
   /* JORNADA ADELANTADA (Ricardo 02/12/2026): visible para todos los equipos de la competición, no solo en la vista de Ricardo/Ivaneta */
-  const advN = ADELANTADA[CK], advM = advN ? lm.filter(x => x.j === advN && !x.played).map(x => meRow(x, "Liga")).concat(cm.filter(x => x.j === advN && !x.played).map(x => meRow(x, "Champions"))) : [];
+  const advN = advOf(CK), advM = advN ? lm.filter(x => x.j === advN && !x.played).map(x => meRow(x, "Liga")).concat(cm.filter(x => x.j === advN && !x.played).map(x => meRow(x, "Champions"))) : [];
   h += `<div class="nhead phead">Próximos partidos</div>` +
     (advM.length ? `<div class="advtag adv">Jornada adelantada · J${advN} · se está jugando ahora</div><div class="melist">${advM.join("")}</div><div class="advtag">Siguiente jornada · J${nextJ}</div>` : "") +
     `<div class="melist">` + lnext.map(x => meRow(x, "Liga")).join("") + (cnext ? meRow(cnext, "Champions") : "") + `</div>`;
@@ -1541,7 +1541,9 @@ function cronicaView() {
 const IS_RIC = () => !!(DATA.premier && COMPS.premier && canon(COMPS.premier.mi) === "RICHARD CITY");
 /* Próximos partidos y Trayectoria también para Ivaneta (Ricardo 02/12/2026); las alarmas siguen siendo SOLO de Ricardo */
 /* Jornadas adelantadas que se están jugando ahora, por competición (Ricardo 02/12/2026): Liga Española juega ya la J23 */
-const ADELANTADA = {"le": 23};
+const ADELANTADA = {"le": {"j": 23, "hasta": "2026-12-03T06:00:00+01:00"}};
+/* la jornada adelantada se anuncia solo hasta "hasta" (cuando ya han terminado los partidos) o hasta que tenga resultados */
+const advOf = k => { const a = ADELANTADA[k]; return a && Date.now() < Date.parse(a.hasta) ? a.j : 0; };
 const IS_IVA = () => !!(DATA.le && COMPS.le && canon(COMPS.le.mi) === "IVANETA FC");
 const XTRA = () => IS_RIC() || IS_IVA();
 function proximosView() {
@@ -1554,7 +1556,7 @@ function proximosView() {
     lnext.forEach(x => x.nav = `liga|c=${k}|t.liga=res|s.liga${k}=${x.j}|${HL}`);
     let rows = lnext.map(x => meRow(x, "Liga"));
     /* JORNADA ADELANTADA (Ricardo 02/12/2026): si Futmondo está jugando ahora una jornada adelantada, se anuncia como tal y la jornada normal del fin de semana queda debajo. Se quita sola en cuanto la jornada adelantada tiene resultados */
-    const advN = ADELANTADA[k], advRows = [];
+    const advN = advOf(k), advRows = [];
     if (advN) { const am = teamMatches(liga.jornadas, T, j => j.sets, restOf).filter(x => x.j === advN && !x.played);
       am.forEach(x => { x.nav = `liga|c=${k}|t.liga=res|s.liga${k}=${x.j}|${HL}`; advRows.push(meRow(x, "Liga")); }); }
     const g = champ ? ["A", "B"].find(q => champ[q].clas.some(t => canon(t.eq) === T)) : null;
