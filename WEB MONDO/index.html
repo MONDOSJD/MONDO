@@ -848,7 +848,7 @@ ol.normas { gap: 6px; } ol.normas li { padding: 7px 10px; }
   <main id="view" class="view"></main>
 </div>
 
-<script>window.MONDO_BUILD = "1796236600";</script>
+<script>window.MONDO_BUILD = "1796235696";</script>
 <script>
 const DATA = {};
 /* última actualización por competición (Ricardo 21/10): fecha de la última modificación de sus Excel */
@@ -1295,11 +1295,8 @@ function miEquipoView(team) {
       (champ ? `<span>Champions (pendiente de playoff)</span><span>–</span>` : "") +
       `<span>${C.marks.length > 1 ? "Mejores marcas" : "Mejor marca"} (si acabara hoy)</span><span>${eur2(marks)}</span></span>` +
       `<span class="totrow">${C.cuota ? `<span class="cuota">Cuota ${eur2(C.cuota)} (a restar)</span><span class="tot ${total >= C.cuota ? "over" : "under"}">${eur2(total)}</span>` : `<span></span><span class="tot">${eur2(total)}</span>`}</span></div></div>`;
-  /* JORNADA ADELANTADA (Ricardo 02/12/2026): visible para todos los equipos de la competición, no solo en la vista de Ricardo/Ivaneta */
-  const advN = ADELANTADA[CK], advM = advN ? lm.filter(x => x.j === advN && !x.played) : [];
-  h += `<div class="nhead phead">Próximos partidos</div>` +
-    (advM.length ? `<div class="advtag adv">Jornada adelantada · J${advN} · se está jugando ahora</div><div class="melist">${advM.map(x => meRow(x, "En juego")).join("")}</div><div class="advtag">Siguiente jornada · J${nextJ}</div>` : "") +
-    `<div class="melist">` + lnext.map(x => meRow(x, "Liga")).join("") + (cnext ? meRow(cnext, "Champions") : "") + `</div>`;
+  h += `<div class="nhead phead">Próximos partidos</div><div class="melist">` +
+    lnext.map(x => meRow(x, "Liga")).join("") + (cnext ? meRow(cnext, "Champions") : "") + `</div>`;
   h += `<div class="nhead phead" data-nav="liga|t.liga=clas|${HL}">Liga Regular</div>`;
   h += `<div class="melist">${lp.length ? lp.slice().reverse().map(x => meRow(x)).join("") : `<div class="r"><span></span><span class="op">Aún sin partidos</span></div>`}</div>`;
   if (lp.some(x => x.pend)) h += PEND_LEGEND;
