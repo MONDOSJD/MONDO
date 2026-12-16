@@ -861,7 +861,7 @@ ol.normas { gap: 6px; } ol.normas li { padding: 7px 10px; }
   <main id="view" class="view"></main>
 </div>
 
-<script>window.MONDO_BUILD = "1797436071";</script>
+<script>window.MONDO_BUILD = "1797436177";</script>
 <script>
 const DATA = {};
 /* última actualización por competición (Ricardo 21/10): fecha de la última modificación de sus Excel */
@@ -1110,7 +1110,7 @@ function premier() {
     ${champ ? card("Champions", champTicker(), "champions") : ""}
     ${card("La crónica", `<span class="me-sub">Resumen de tu jornada</span>`, "cronica")}
     ${card("Normas", "", "normas")}
-    ${CK === "le" ? card("Mercado de Invierno", "", "mercado") : ""}
+    ${CK === "le" || CK === "premier" ? card("Mercado de Invierno", "", "mercado") : ""}
   </div></div>`;
 }
 
@@ -1358,7 +1358,19 @@ function normasView() {
 }
 
 /* ---------- Mercado de Invierno (Ricardo 15/12/2026): normas del mercado de invierno de la Liga Española 2026-27, visibles para todos los participantes ---------- */
+function mercadoPremier() {
+  const li = (k, h) => `<li><span class="nk">${k}</span><span class="mvt">${h}</span></li>`;
+  const items = [
+    ["1", "<p>En el arranque de la jornada 20 (<b>MARTES 5</b> a las 20:30), el mercado quedará cerrado momentáneamente, tanto para compras como ventas.</p>"],
+    ["2", "<p>Al final del cierre oficial de la jornada 20, se publicará la lista del TOP3 de cada participante.</p>"],
+    ["3", "<p>A continuación, se volverá abrir el mercado para vender (no comprar) y cumplir los siguientes requisitos:</p><p class=\"mvs\">Todos tenemos que estar con un máximo de <b>10 JUGADORES</b>, antes del <b>10 de enero</b> a las 23:59</p><p class=\"mvs\">Entre los que se han de vender, deberá estar mínimo <b><i>uno de los tres jugadores de tu TOP3</i></b></p>"],
+    ["4", "<p>El 11 de enero comenzará el <b>DRAFT</b>.<br>Respetando el orden de la clasificación oficial de la aplicación (empezando por el último puesto y de forma correlativa) se elegirá 1 jugador libre en FUTMONDO (los administradores asignarán ese jugador al participante y se descontará su valor de su presupuesto).<br>Este proceso deberá ser lo más rápido posible para poder empezar el mercado libre.</p>"],
+    ["5", "<p>Una vez terminen los 12 fichajes del <b>DRAFT</b>, ya se podrá pujar libremente en el mercado.</p>"]
+  ];
+  return `<div class="nhead">Mercado invierno Futmondo (Premier) 2026-27</div><p class="minv">Entre la jornada 20 y la jornada 21 (aprovechando el parón de 9 días), activaremos el mercado de invierno.</p><div class="nhead">Fases de la ventana de mercado de invierno:</div><ol class="normas">${items.map(([k, h]) => li(k, h)).join("")}</ol>`;
+}
 function mercadoView() {
+  if (CK === "premier") return mercadoPremier();
   const li = (k, h) => `<li><span class="nk">${k}</span><span class="mvt">${h}</span></li>`;
   const items = [
     ["1", "<p>En el arranque de la jornada 17 (sábado 19 a las 14:00), el mercado quedará cerrado momentáneamente, tanto para compras como ventas.</p>"],
