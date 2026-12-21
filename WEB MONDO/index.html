@@ -861,7 +861,7 @@ ol.normas { gap: 6px; } ol.normas li { padding: 7px 10px; }
   <main id="view" class="view"></main>
 </div>
 
-<script>window.MONDO_BUILD = "1797851537";</script>
+<script>window.MONDO_BUILD = "1797893100";</script>
 <script>
 const DATA = {};
 /* última actualización por competición (Ricardo 21/10): fecha de la última modificación de sus Excel */
@@ -1361,7 +1361,7 @@ function normasView() {
 function mercadoPremier() {
   const li = (k, h) => `<li><span class="nk">${k}</span><span class="mvt">${h}</span></li>`;
   const items = [
-    ["1", "<p>En el arranque de la jornada 20 (<b>MARTES 5</b> a las 20:30), el mercado quedará cerrado momentáneamente, tanto para compras como ventas.</p>"],
+    ["1", "<p>En el arranque de la jornada 20 (<b>MARTES 5</b> a las 20:30), el mercado quedará cerrado momentáneamente, tanto para compras como ventas <b>(cualquier fichaje que se haga durante este periodo de cierre de mercado será anulado por los administradores)</b>.</p>"],
     ["2", "<p>Al final del cierre oficial de la jornada 20, se publicará la lista del TOP3 de cada participante.</p>"],
     ["3", "<p>A continuación, se volverá abrir el mercado para vender (no comprar) y cumplir los siguientes requisitos:</p><p class=\"mvs\">Todos tenemos que estar con un máximo de <b>10 JUGADORES</b>, antes del <b>10 de enero</b> a las 23:59</p><p class=\"mvs\">Entre los que se han de vender, deberá estar mínimo <b><i>uno de los tres jugadores de tu TOP3</i></b></p>"],
     ["4", "<p>El 11 de enero comenzará el <b>DRAFT</b>.<br>Respetando el orden de la clasificación oficial de la aplicación (empezando por el último puesto y de forma correlativa) se elegirá 1 jugador libre en FUTMONDO (los administradores asignarán ese jugador al participante y se descontará su valor de su presupuesto).<br>Este proceso deberá ser lo más rápido posible para poder empezar el mercado libre.</p>"],
@@ -1373,7 +1373,7 @@ function mercadoView() {
   if (CK === "premier") return mercadoPremier();
   const li = (k, h) => `<li><span class="nk">${k}</span><span class="mvt">${h}</span></li>`;
   const items = [
-    ["1", "<p>En el arranque de la jornada 17 (sábado 19 a las 14:00), el mercado quedará cerrado momentáneamente, tanto para compras como ventas.</p>"],
+    ["1", "<p>En el arranque de la jornada 17 (sábado 19 a las 14:00), el mercado quedará cerrado momentáneamente, tanto para compras como ventas <b>(cualquier fichaje que se haga durante este periodo de cierre de mercado será anulado por los administradores)</b>.</p>"],
     ["2", "<p>Al final del cierre oficial de la jornada 17, se publicará la lista del TOP3 de cada participante.</p>"],
     ["3", "<p>A continuación, se volverá abrir el mercado para vender (no comprar) y cumplir los siguientes requisitos:</p><p class=\"mvs\">Todos tenemos que estar con un máximo de <b>10 JUGADORES</b>, antes del <b>25 de diciembre</b> a las 23:59</p><p class=\"mvs\">Entre los que se han de vender, deberá estar mínimo <b><i>uno de los tres jugadores de su TOP3</i></b></p>"],
     ["4", "<p>El 26 de diciembre comenzará el <b>DRAFT</b>.<br>Respetando el orden de la clasificación oficial de la aplicación (empezando por el último puesto y de forma correlativa) se elegirá 1 jugador libre en FUTMONDO (los administradores asignarán ese jugador al participante y se descontará su valor de su presupuesto).<br>Este proceso deberá ser lo más rápido posible para poder empezar el mercado libre.</p>"],
