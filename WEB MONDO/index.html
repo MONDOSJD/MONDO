@@ -31,6 +31,9 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+/* Sin selección de texto al tocar (evita la búsqueda de Google de Chrome) */
+html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 body { background: var(--bg); color: var(--ink); font: 400 17.5px/1.4 var(--font-body); -webkit-text-size-adjust: 100%; }
 button, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -861,7 +864,7 @@ ol.normas { gap: 6px; } ol.normas li { padding: 7px 10px; }
   <main id="view" class="view"></main>
 </div>
 
-<script>window.MONDO_BUILD = "1797961624";</script>
+<script>window.MONDO_BUILD = "1797967900";</script>
 <script>
 const DATA = {};
 /* última actualización por competición (Ricardo 21/10): fecha de la última modificación de sus Excel */
