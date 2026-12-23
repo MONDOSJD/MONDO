@@ -895,7 +895,7 @@ ol.normas { gap: 6px; } ol.normas li { padding: 7px 10px; }
   <main id="view" class="view"></main>
 </div>
 
-<script>window.MONDO_BUILD = "1798013300";</script>
+<script>window.MONDO_BUILD = "1798013400";</script>
 <script>
 const DATA = {};
 /* última actualización por competición (Ricardo 21/10): fecha de la última modificación de sus Excel */
@@ -1642,7 +1642,7 @@ Object.assign(HIST, {"sm":[{"t":"2020-21","l":[["GGS",12.0,null],["JAMM",11.0,nu
 const HIST_ME = ["RICHARD CITY", "RICHARD C.", "RICHARD CF", "RICARDO CF", "RICARDO", "RICCABI", "RICATHINAIKOS", "RICARDO ACB", "RIC", "RICARDOIRO", "C.S.RICARDO III", "LINTON TOWNES", "D.PETROVIC", "BIRIUKOV", "BIRUKOV", "BIRIKOV"];
 const hMe = t => HIST_ME.includes(String(t).toUpperCase().trim()) ? " me" : "";
 /* equipos antiguos que son de un participante actual (Ricardo 23/12/2026): cuentan para él en el palmarés */
-const HIST_OWN = { "CANCELLARA": "JOSE LUIS", "PETER SAGAN": "JOSE LUIS", "MANDANGA FC": "IVAN FC", "CONEHO MALO": "IVAN FC", "CSKA LA ROPA": "IVAN FC", "TOTTENJAMON": "IVAN FC", "RCD PARAKEET": "RCD PERICO", "RCD JOAQUIN": "RCD PERICO", "SIJULOSE": "JOSE LUIS", "JOSE SIUL": "JOSE LUIS", "STOMBERGAS": "JAVIER", "COLCHONERO": "SERGIO JOVE", "LINTON TOWNES": "RICARDO", "D PETROVIC": "RICARDO", "BIRIUKOV": "RICARDO" };
+const HIST_OWN = { "CANCELLARA": "JOSE LUIS", "PETER SAGAN": "JOSE LUIS", "MANDANGA FC": "IVAN FC", "CONEHO MALO": "IVAN FC", "CSKA LA ROPA": "IVAN FC", "TOTTENJAMON": "IVAN FC", "RCD PARAKEET": "RCD PERICO", "RCD JOAQUIN": "RCD PERICO", "SIJULOSE": "JOSE LUIS", "JOSE SIUL": "JOSE LUIS", "STOMBERGAS": "JAVIER", "COLCHONERO": "SERGIO JOVE", "LINTON TOWNES": "RICARDO", "D PETROVIC": "RICARDO", "BIRIUKOV": "RICARDO", "GGS": "GUILLERMO", "KJAM": "JAMM" };
 const hNorm = t => String(t).toUpperCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 /* variantes del mismo nombre de equipo en los Excel (puntos, FC, orden de palabras...) */
 const HIST_ALIAS = { "ATLIVERPOOL": "AT LIVERPOOL", "CASA DE PUTAS": "CASA PUTAS", "TOTTENJAMON FC": "TOTTENJAMON", "PERICO RCD": "RCD PERICO", "VODKA JRS": "VODKA JUNIORS", "VODKA JUNIOR": "VODKA JUNIORS", "RICHARD C": "RICHARD CITY", "DAVID": "DAVID LOPERA", "SERGIO": "SERGIO JOVE", "LLUIS": "LLUIS LLINARES", "LUCAS MT": "LUCASMT", "RAMONETA": "RAMONETA FC", "ULLDEMOLINS": "ULLDEMOLINS FC", "UULDEMOLINS FC": "ULLDEMOLINS FC", "OSCARFC": "OSCAR FC", "OSCAR YESTE": "OSCAR", "JAVIER AGUADO": "JAVIER", "JAVIAGUADO": "JAVIER", "RICCABI": "RICATHINAIKOS", "RICARDO ACB": "RICARDO", "STO": "STOMBERGAS", "STOM": "STOMBERGAS", "KJAM 1": "KJAM", "IBRACADABRA": "IBRAKADABRA", "BIRUKOV": "BIRIUKOV", "BIRIKOV": "BIRIUKOV", "INDI": "INDIOS", "ATL": "ATL MADRID", "RIC": "RICARDO", "RICARDOIRO": "RICARDO", "C S RICARDO III": "RICARDO", "JOSE RAFAEL": "JOSE", "VICTOR YT": "VICTOR_YT", "RICARDO CF": "RICARDO", "RICHARD CF": "RICARDO" };
