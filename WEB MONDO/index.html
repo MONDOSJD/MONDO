@@ -41,6 +41,7 @@ body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch
 .hrow span { color: var(--ink2); }
 .hrow b { text-align: right; }
 .hrow b.me { color: var(--accent); }
+button.hst { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
 .tbl.h3 .row { grid-template-columns: 30px minmax(0,1fr) 90px; }
 .tbl.htit .row { grid-template-columns: 22px minmax(0,1fr) 40px 62px 40px 54px; column-gap: 2px; }
 .tbl.htit .row.head { min-height: 38px; }
@@ -889,7 +890,7 @@ ol.normas { gap: 6px; } ol.normas li { padding: 7px 10px; }
   <main id="view" class="view"></main>
 </div>
 
-<script>window.MONDO_BUILD = "1798010200";</script>
+<script>window.MONDO_BUILD = "1798011000";</script>
 <script>
 const DATA = {};
 /* última actualización por competición (Ricardo 21/10): fecha de la última modificación de sus Excel */
@@ -1644,7 +1645,7 @@ function historialView() {
   let h = seg("histm", [["pal", "Palmarés"], ["temp", "Por temporada"]]);
   if (mode === "pal") {
     const lab = { l: "Liga", c: "Champions", g: "General", r: "Más premios" };
-    const seasons = H.map(e => `<div class="hseason"><div class="hst">${e.t}</div>${["l", "c", "g", "r"].map(k => `<div class="hrow"><span>${lab[k]}</span><b class="${hMe(e.w[k] || "").trim()}">${e.w[k] ? hLab(e.w[k]) : "—"}</b></div>`).join("")}</div>`).join("");
+    const seasons = H.map((e, hi) => `<div class="hseason"><button class="hst" data-hgo="${hi}">${e.t} ›</button>${["l", "c", "g", "r"].map(k => `<div class="hrow"><span>${lab[k]}</span><b class="${hMe(e.w[k] || "").trim()}">${e.w[k] ? hLab(e.w[k]) : "—"}</b></div>`).join("")}</div>`).join("");
     const cnt = {};
     H.forEach(e => ["l", "c", "g"].forEach(k => { const t = e.w[k]; if (!t) return; const n = hKey(t); (cnt[n] = cnt[n] || { l: 0, c: 0, g: 0 })[k]++; }));
     const rk = Object.entries(cnt).map(([t, o]) => [t, o, o.l + o.c + o.g]).sort((a, b) => b[2] - a[2] || b[1].l - a[1].l || a[0].localeCompare(b[0]));
@@ -1953,6 +1954,7 @@ document.addEventListener("click", e => {
   const tmk = e.target.closest("[data-tm]"); if (tmk) { if (!tmk.matches(".row, tr, .tm") || e.target.closest(".nm, .n, td:first-child")) openTeam(tmk.dataset.tm); return; }
   const nv = e.target.closest("[data-nav]"); if (nv) { navTo(nv.dataset.nav); return; }
   if (e.target.closest("[data-back]")) { back(); return; }
+  const hg = e.target.closest("[data-hgo]"); if (hg) { state.tab.histm = "temp"; state.sel["hist" + CK] = +hg.dataset.hgo; render(); window.scrollTo(0, 0); return; }
   const s = e.target.closest("[data-seg]"); if (s) { const [k,v] = s.dataset.seg.split(":"); state.tab[k] = v; render(); return; }
   const c = e.target.closest("[data-sel]"); if (c) { const [k,v] = c.dataset.sel.split(":"); state.sel[k] = +v; render(); return; }
 });
