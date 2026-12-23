@@ -895,7 +895,7 @@ ol.normas { gap: 6px; } ol.normas li { padding: 7px 10px; }
   <main id="view" class="view"></main>
 </div>
 
-<script>window.MONDO_BUILD = "1798012400";</script>
+<script>window.MONDO_BUILD = "1798012500";</script>
 <script>
 const DATA = {};
 /* última actualización por competición (Ricardo 21/10): fecha de la última modificación de sus Excel */
@@ -1643,7 +1643,7 @@ const hMe = t => HIST_ME.includes(String(t).toUpperCase().trim()) ? " me" : "";
 const HIST_OWN = { "CANCELLARA": "JOSE LUIS", "PETER SAGAN": "JOSE LUIS", "MANDANGA FC": "IVAN FC", "CONEHO MALO": "IVAN FC", "CSKA LA ROPA": "IVAN FC", "TOTTENJAMON": "IVAN FC", "RCD PARAKEET": "RCD PERICO", "RCD JOAQUIN": "RCD PERICO", "SIJULOSE": "JOSE LUIS", "JOSE SIUL": "JOSE LUIS", "STOMBERGAS": "JAVIER" };
 const hNorm = t => String(t).toUpperCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 /* variantes del mismo nombre de equipo en los Excel (puntos, FC, orden de palabras...) */
-const HIST_ALIAS = { "ATLIVERPOOL": "AT LIVERPOOL", "CASA DE PUTAS": "CASA PUTAS", "TOTTENJAMON FC": "TOTTENJAMON", "PERICO RCD": "RCD PERICO", "VODKA JRS": "VODKA JUNIORS", "VODKA JUNIOR": "VODKA JUNIORS", "RICHARD C": "RICHARD CITY", "DAVID": "DAVID LOPERA", "SERGIO": "SERGIO JOVE", "LLUIS": "LLUIS LLINARES", "LUCAS MT": "LUCASMT", "RAMONETA": "RAMONETA FC", "ULLDEMOLINS": "ULLDEMOLINS FC", "UULDEMOLINS FC": "ULLDEMOLINS FC", "OSCARFC": "OSCAR FC", "OSCAR YESTE": "OSCAR", "JAVIER AGUADO": "JAVIER", "JAVIAGUADO": "JAVIER", "JOSE RAFAEL": "JOSE", "VICTOR YT": "VICTOR_YT", "RICARDO CF": "RICARDO", "RICHARD CF": "RICARDO" };
+const HIST_ALIAS = { "ATLIVERPOOL": "AT LIVERPOOL", "CASA DE PUTAS": "CASA PUTAS", "TOTTENJAMON FC": "TOTTENJAMON", "PERICO RCD": "RCD PERICO", "VODKA JRS": "VODKA JUNIORS", "VODKA JUNIOR": "VODKA JUNIORS", "RICHARD C": "RICHARD CITY", "DAVID": "DAVID LOPERA", "SERGIO": "SERGIO JOVE", "LLUIS": "LLUIS LLINARES", "LUCAS MT": "LUCASMT", "RAMONETA": "RAMONETA FC", "ULLDEMOLINS": "ULLDEMOLINS FC", "UULDEMOLINS FC": "ULLDEMOLINS FC", "OSCARFC": "OSCAR FC", "OSCAR YESTE": "OSCAR", "JAVIER AGUADO": "JAVIER", "JAVIAGUADO": "JAVIER", "RICCABI": "RICATHINAIKOS", "RICARDO ACB": "RICARDO", "JOSE RAFAEL": "JOSE", "VICTOR YT": "VICTOR_YT", "RICARDO CF": "RICARDO", "RICHARD CF": "RICARDO" };
 const HIST_ALIAS_C = { le: { "RICHARD CITY": "RICARDO" } };
 const hKey = t => { let n = hNorm(t).replace(/\./g, " ").replace(/\s+/g, " ").trim(); n = HIST_ALIAS[n] || n; n = (HIST_ALIAS_C[CK] || {})[n] || n; return HIST_OWN[n] || n; };
 const hLab = t => esc(t) + (HIST_OWN[hNorm(t)] ? ` <small>(${esc(HIST_OWN[hNorm(t)])})</small>` : "");
