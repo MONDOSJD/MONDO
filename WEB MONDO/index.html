@@ -41,6 +41,9 @@ body input,body textarea{-webkit-user-select:text;user-select:text;-webkit-touch
 .hrow span { color: var(--ink2); }
 .hrow b { text-align: right; }
 .hrow b.me { color: var(--accent); }
+.hotros { display: flex; justify-content: space-between; align-items: center; width: 100%; margin: 10px 0 4px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; font: 700 18px/1.1 var(--font-display); color: var(--ink); text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
+.tbl.htit .row.hor .nm { grid-column: 2 / 6; }
+.hotros span { color: var(--ink2); font-size: 14px; }
 button.hst { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
 .tbl.h3 .row { grid-template-columns: 30px minmax(0,1fr) 90px; }
 .tbl.htit .row { grid-template-columns: 22px minmax(0,1fr) 40px 62px 40px 54px; column-gap: 2px; }
@@ -890,7 +893,7 @@ ol.normas { gap: 6px; } ol.normas li { padding: 7px 10px; }
   <main id="view" class="view"></main>
 </div>
 
-<script>window.MONDO_BUILD = "1798011000";</script>
+<script>window.MONDO_BUILD = "1798011100";</script>
 <script>
 const DATA = {};
 /* última actualización por competición (Ricardo 21/10): fecha de la última modificación de sus Excel */
@@ -1636,9 +1639,21 @@ const hMe = t => HIST_ME.includes(String(t).toUpperCase().trim()) ? " me" : "";
 /* equipos antiguos que son de un participante actual (Ricardo 23/12/2026): cuentan para él en el palmarés */
 const HIST_OWN = { "CANCELLARA": "JOSE LUIS", "PETER SAGAN": "JOSE LUIS" };
 const hNorm = t => String(t).toUpperCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const hKey = t => HIST_OWN[hNorm(t)] || hNorm(t);
+/* variantes del mismo nombre de equipo en los Excel (puntos, FC, orden de palabras...) */
+const HIST_ALIAS = { "ATLIVERPOOL": "AT LIVERPOOL", "CASA DE PUTAS": "CASA PUTAS", "TOTTENJAMON FC": "TOTTENJAMON", "PERICO RCD": "RCD PERICO", "VODKA JRS": "VODKA JUNIORS", "VODKA JUNIOR": "VODKA JUNIORS", "RICHARD C": "RICHARD CITY", "DAVID": "DAVID LOPERA", "SERGIO": "SERGIO JOVE", "LLUIS": "LLUIS LLINARES", "LUCAS MT": "LUCASMT", "RAMONETA": "RAMONETA FC", "ULLDEMOLINS": "ULLDEMOLINS FC", "UULDEMOLINS FC": "ULLDEMOLINS FC", "OSCARFC": "OSCAR FC", "OSCAR YESTE": "OSCAR", "JAVIER AGUADO": "JAVIER", "JOSE RAFAEL": "JOSE", "VICTOR YT": "VICTOR_YT", "RICARDO CF": "RICARDO", "RICHARD CF": "RICARDO" };
+const HIST_ALIAS_C = { le: { "RICHARD CITY": "RICARDO" } };
+const hKey = t => { let n = hNorm(t).replace(/\./g, " ").replace(/\s+/g, " ").trim(); n = HIST_ALIAS[n] || n; n = (HIST_ALIAS_C[CK] || {})[n] || n; return HIST_OWN[n] || n; };
 const hLab = t => esc(t) + (HIST_OWN[hNorm(t)] ? ` <small>(${esc(HIST_OWN[hNorm(t)])})</small>` : "");
 const hEur = v => v == null || v === "" ? "" : fmt(Math.round(v * 100) / 100) + " €";
+/* "Otros participantes" (Ricardo 23/12/2026): debajo de Títulos, desplegable con todos los que han jugado y no tienen título (total 0) */
+function hOtros(H, cnt) {
+  const all = new Set();
+  H.forEach(e => { ["l", "g", "s", "r"].forEach(k => (e[k] || []).forEach(x => all.add(hKey(x[0])))); if (e.c) e.c.g.forEach(g => g.forEach(x => all.add(hKey(x[0])))); });
+  const rest = [...all].filter(n => !cnt[n]).sort((a, b) => a.localeCompare(b));
+  if (!rest.length) return "";
+  const k = "hotros" + CK, open = state.tab[k] === "1";
+  return `<button class="hotros" data-seg="${k}:${open ? "0" : "1"}" aria-expanded="${open}">Otros participantes (${rest.length})<span>${open ? "\u25B2" : "\u25BC"}</span></button>` + (open ? `<div class="tbl htit">${rest.map(n => `<div class="row hor"><span class="pos"></span><span class="nm">${esc(n)}</span><span class="pts">0</span></div>`).join("")}</div>` : "");
+}
 function historialView() {
   const H = HIST[CK] || []; if (!H.length) return `<p class="minv">No hay temporadas anteriores.</p>`;
   const mode = state.tab.histm || "pal";
@@ -1650,7 +1665,7 @@ function historialView() {
     H.forEach(e => ["l", "c", "g"].forEach(k => { const t = e.w[k]; if (!t) return; const n = hKey(t); (cnt[n] = cnt[n] || { l: 0, c: 0, g: 0 })[k]++; }));
     const rk = Object.entries(cnt).map(([t, o]) => [t, o, o.l + o.c + o.g]).sort((a, b) => b[2] - a[2] || b[1].l - a[1].l || a[0].localeCompare(b[0]));
     h += `<div class="nhead">Títulos</div><div class="tbl htit"><div class="row head"><span></span><span>Equipo</span><span class="num">Liga</span><span class="num">Champ.</span><span class="num">Gen.</span><span class="num">Total</span></div>` +
-      rk.map(([t, o, n], i) => `<div class="row"><span class="pos">${i + 1}</span><span class="nm">${esc(t)}</span><span class="num">${o.l || ""}</span><span class="num">${o.c || ""}</span><span class="num">${o.g || ""}</span><span class="pts">${n}</span></div>`).join("") + `</div><div class="nhead">Campeones por temporada</div>` + seasons;
+      rk.map(([t, o, n], i) => `<div class="row"><span class="pos">${i + 1}</span><span class="nm">${esc(t)}</span><span class="num">${o.l || ""}</span><span class="num">${o.c || ""}</span><span class="num">${o.g || ""}</span><span class="pts">${n}</span></div>`).join("") + `</div>` + hOtros(H, cnt) + `<div class="nhead">Campeones por temporada</div>` + seasons;
     return h;
   }
   const key = "hist" + CK, si = Math.min(state.sel[key] || 0, H.length - 1), E = H[si];
